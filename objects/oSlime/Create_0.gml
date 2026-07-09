@@ -60,13 +60,8 @@ wander_pause_duration = 0; // Duration to pause
 // Debug control variables
 room_entry_frames = 0;    // Used to prevent debug flashing during room transitions
 
-// Explicitly check and sync with global debug state (initializing if needed)
-if (!variable_global_exists("debug_mode")) {
-    if (script_exists(asset_get_index("game_debug_system_init"))) {
-        game_debug_system_init();
-        global.debug_mode = false; // Default to debug OFF
-    }
-}
+// Ensure debug system exists (read-only consumer — never writes global.debug_mode)
+game_debug_system_init();
 
 // Initialize random seed
 randomize(); 

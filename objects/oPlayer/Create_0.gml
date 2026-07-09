@@ -6,15 +6,6 @@
 playerX = 0;
 playerY = 0;
 
-// Room transition tracking
-was_persistent = persistent; // Store original persistence setting
-in_room_transition = false;  // Flag for tracking room transitions
-
-// Position monitoring for room transitions
-prev_monitor_x = x;
-prev_monitor_y = y;
-alarm_monitor_count = 0;
-
 // State control for room transitions
 freeze_state = false; // When true, don't execute the state in Step event
 
@@ -31,12 +22,12 @@ debug_log_max = 10; // Maximum number of logs to display
 debug_log_colors = ds_list_create(); // Store colors for each log entry
 debug_log_times = ds_list_create(); // Store timestamps for each log entry
 
-// Initialize global debug system
+// Initialize global debug system (idempotent — does not overwrite existing state)
 game_debug_system_init();
 
-// Ensure debug menu and global debug mode are in sync
-// The drawDebugMenu should determine the global debug mode at startup
-global.debug_mode = drawDebugMenu;
+// Sync the local menu flag FROM the global state, never the other way around.
+// global.debug_mode is owned by game_debug_system (toggled via debug_toggle)
+drawDebugMenu = debug_is_enabled();
 
 // Message display for debug feedback
 trigger_toggle_message = "";
@@ -54,9 +45,9 @@ spriteDefault = sPlayer;
 // Define initial state
 state = player_state_default;
 
-// Hot Bar
+// Hot Bar (canonical UI metrics — keep in sync with Step/Draw GUI locals)
 slot_size = 48;
-padding = 6;
+padding = 8;
 #endregion
 
 #region Developer Menu

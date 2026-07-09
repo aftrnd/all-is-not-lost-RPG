@@ -7,12 +7,9 @@ function room_transition_init() {
     global.room_transition_speed = 0.05;      // How fast to fade (default)
     global.room_transition_target = -1;       // Target room ID
     
-    // Set up the player target position globals (used after room change)
-    global.player_target_x = -1;
-    global.player_target_y = -1;
-    
-    // Flag to track whether we need to create the player in the new room
-    global.create_player_in_new_room = false;
+    // Door the player should arrive at after the room change
+    // (set by oUtilityRoomTrigger, consumed by oGameController Room Start)
+    global.transition_target_door = "";
 }
 
 /// @function room_transition_start(target_room, speed)
@@ -23,13 +20,6 @@ function room_transition_start(target_room, speed = 0.05) {
     // Initialize if needed
     if (!variable_global_exists("room_transition_state")) {
         room_transition_init();
-    }
-    
-    // We ALWAYS want to create a new player if we've disabled persistence
-    global.create_player_in_new_room = true;
-    if (instance_exists(oPlayer)) {
-        show_debug_message("Player persistence status: " + string(oPlayer.persistent));
-        show_debug_message("Setting create_player_in_new_room to TRUE");
     }
     
     // Set up the transition
@@ -86,6 +76,35 @@ function room_transition_draw() {
     }
 }
 
+/// @function unstick_player_from_walls()
+/// @description If the player was placed overlapping a wall (e.g. a door spawn
+/// point whose center clips tight geometry), nudge them to the nearest free
+/// spot. Must be called from within the player's scope (via `with`).
+function unstick_player_from_walls() {
+    if (!place_meeting(x, y, oUtilityWall)) return;
+
+    // Search outward in 2px rings, cardinals before diagonals
+    for (var _r = 2; _r <= 32; _r += 2) {
+        var _offsets = [
+            [0, -_r], [0, _r], [-_r, 0], [_r, 0],
+            [-_r, -_r], [_r, -_r], [-_r, _r], [_r, _r]
+        ];
+        for (var _i = 0; _i < 8; _i++) {
+            var _nx = x + _offsets[_i][0];
+            var _ny = y + _offsets[_i][1];
+            if (!place_meeting(_nx, _ny, oUtilityWall)) {
+                x = _nx;
+                y = _ny;
+                playerX = x;
+                playerY = y;
+                show_debug_message("Spawn unstuck from wall: nudged to (" + string(x) + "," + string(y) + ")");
+                return;
+            }
+        }
+    }
+    show_debug_message("WARNING: could not unstick player from walls at (" + string(x) + "," + string(y) + ")");
+}
+
 /// @function ensure_player_exists(x, y)
 /// @description Make sure a player instance exists at the specified coordinates
 /// @param {real} x The x position to create the player at
@@ -118,6 +137,9 @@ function ensure_player_exists(x_pos, y_pos) {
             // Ensure the player is unfrozen
             freeze_state = false;
             
+            // Nudge out of any wall the spawn point clips
+            unstick_player_from_walls();
+            
             // Log success
             debug_log("Player repositioned successfully", c_lime);
         }
@@ -149,6 +171,7 @@ function ensure_player_exists(x_pos, y_pos) {
             visible = true;
             depth = -1000;
             persistent = true;
+            unstick_player_from_walls();
             debug_log("EMERGENCY: Player created at: (" + string(x) + "," + string(y) + ")", c_red);
         }
         return true;

@@ -56,7 +56,7 @@ if (trigger_toggle_timer > 0) {
 #endregion
 
 #region Debug Menu
-if(drawDebugMenu = true)
+if (drawDebugMenu)
 {
 	// Store original drawing properties to restore later
 	var orig_font = draw_get_font();

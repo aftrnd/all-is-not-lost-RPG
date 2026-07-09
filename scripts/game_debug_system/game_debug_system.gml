@@ -3,21 +3,25 @@
 /// @description Initializes the global debug system
 
 function game_debug_system_init() {
-    // Initialize the global debug mode flag if it doesn't exist
+    // Idempotent: safe to call from any object's Create event.
+    // This script is the ONLY owner of global.debug_mode — objects must
+    // read via debug_is_enabled() and change it via debug_toggle().
     if (!variable_global_exists("debug_mode")) {
         global.debug_mode = false;
     }
     
-    // Create a struct to store debug settings
-    global.debug_settings = {
-        show_triggers: true,        // Show room triggers and other interaction points
-        show_collision: false,      // Show collision boxes
-        show_paths: false,          // Show NPC paths
-        show_grid: false,           // Show grid overlay
-        log_level: 2                // 0=none, 1=errors, 2=warnings, 3=info, 4=verbose
-    };
-    
-    show_debug_message("Debug system initialized. Debug mode: " + string(global.debug_mode));
+    // Only create settings if they don't exist, so repeated init calls
+    // (e.g. per-room controllers) don't wipe out runtime changes
+    if (!variable_global_exists("debug_settings")) {
+        global.debug_settings = {
+            show_triggers: true,        // Show room triggers and other interaction points
+            show_collision: false,      // Show collision boxes
+            show_paths: false,          // Show NPC paths
+            show_grid: false,           // Show grid overlay
+            log_level: 2                // 0=none, 1=errors, 2=warnings, 3=info, 4=verbose
+        };
+        show_debug_message("Debug system initialized. Debug mode: " + string(global.debug_mode));
+    }
 }
 
 /// @function debug_toggle()

@@ -6,9 +6,10 @@ var mx = device_mouse_x_to_gui(0);
 var my = device_mouse_y_to_gui(0);
 var shift_pressed = keyboard_check(vk_shift);
 
-// UI dimensions
+// UI dimensions — MUST match Draw_64.gml exactly,
+// otherwise click hitboxes drift away from the rendered slots
 var slot_size = 48;
-var padding = 6;
+var padding = 8;
 var gui_width = display_get_gui_width();
 var gui_height = display_get_gui_height();
 var hotbar_width = (slot_size + padding) * hotbar_size - padding;

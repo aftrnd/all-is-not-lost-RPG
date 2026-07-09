@@ -21,11 +21,6 @@ var button_right = bx + width/2;
 var button_top = by - height/2;
 var button_bottom = by + height/2;
 
-// Draw debug indicator for hitbox
-if (position_meeting(mx, my, id)) {
-    show_debug_message("Mouse is over button at: " + string(x) + "," + string(y));
-}
-
 // Check if mouse is over the button
 hover = (mx >= button_left && mx <= button_right && my >= button_top && my <= button_bottom);
 

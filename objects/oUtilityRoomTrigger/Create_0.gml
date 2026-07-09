@@ -1,23 +1,41 @@
-/// @description Initialize Room Trigger
-// This object will transport the player to another room
+/// @description Initialize Door Trigger
+// A "door": a paired transition point between rooms.
+//
+// Instance properties (set per-instance in the room editor):
+//   door_id          - unique name of THIS door within its room (e.g. "bedroom_main")
+//   destination_room - room this door leads to
+//   target_door      - door_id of the door to arrive at in the destination room
+//   transition_speed - fade speed (default 0.05)
+//   spawn_offset_x/y - fine-tune where the player appears relative to this
+//                      door's center when ARRIVING here (default 0,0)
+//
+// Arrival position is derived from the target door's own location, so moving
+// a door in the room editor never breaks transitions. On arrival the player
+// spawns on the target door, which stays disarmed until they step off it —
+// that's what lets you walk back through the same door without an instant loop.
 
-// These variables will be set for each instance in the room editor
-// through the Variable Definitions in GameMaker
-// destination_room = -1;  // Set to the target room
-// destination_x = 0;      // X position in the destination room
-// destination_y = 0;      // Y position in the destination room
-// transition_speed = 0.05; // Speed of the fade effect
-// y_offset = 0;           // Additional Y offset to apply (can be negative)
-//                         // Use this to adjust for sprite origin differences
-//                         // Example: If player appears too low, try y_offset of -12
+// Ensure debug system exists before we read its settings (idempotent)
+game_debug_system_init();
 
-// Debug state tracking
-last_debug_state = debug_is_enabled();
-last_trigger_state = debug_setting_get("show_triggers");
+// Visible only when debug mode AND trigger visualisation are on
+visible = debug_is_enabled() && debug_setting_get("show_triggers");
 
-// Set initial visibility based on debug settings
-// Only visible if both debug mode AND show_triggers are enabled
-visible = global.debug_mode && global.debug_settings.show_triggers;
+// Armed = will fire when the player touches it.
+// Disarmed by the game controller when the player spawns on this door;
+// re-arms automatically once the player is no longer overlapping (see Step).
+armed = true;
 
-// Internal flag to prevent multiple triggers
-triggered = false; 
+// Prevents double-firing while a transition fade is already in progress
+triggered = false;
+
+/// @function get_spawn_x()
+/// @description World x where an arriving player should be placed at this door
+get_spawn_x = function() {
+    return round((bbox_left + bbox_right) / 2 + spawn_offset_x);
+}
+
+/// @function get_spawn_y()
+/// @description World y where an arriving player should be placed at this door
+get_spawn_y = function() {
+    return round((bbox_top + bbox_bottom) / 2 + spawn_offset_y);
+}

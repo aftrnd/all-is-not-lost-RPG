@@ -4,7 +4,10 @@
   "eventList":[],
   "managed":true,
   "name":"oSword",
-  "overriddenProperties":[],
+  "overriddenProperties":[
+    {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oUtilityPickup","path":"objects/oUtilityPickup/oUtilityPickup.yy",},"propertyId":{"name":"item_name","path":"objects/oUtilityPickup/oUtilityPickup.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"sword",},
+    {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"oUtilityPickup","path":"objects/oUtilityPickup/oUtilityPickup.yy",},"propertyId":{"name":"amount","path":"objects/oUtilityPickup/oUtilityPickup.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"1",},
+  ],
   "parent":{
     "name":"Items",
     "path":"folders/Objects/Items.yy",
@@ -26,10 +29,7 @@
   "physicsShape":1,
   "physicsShapePoints":[],
   "physicsStartAwake":true,
-  "properties":[
-    {"$GMObjectProperty":"v1","%Name":"item_name","filters":[],"listItems":[],"multiselect":false,"name":"item_name","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"sword","varType":2,},
-    {"$GMObjectProperty":"v1","%Name":"amount","filters":[],"listItems":[],"multiselect":false,"name":"amount","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"1","varType":0,},
-  ],
+  "properties":[],
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,

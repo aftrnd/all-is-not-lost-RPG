@@ -1,6 +1,6 @@
-// ENABLE DEBUG MODE FOR ROOM TRANSITIONS
-global.debug_mode = true;
-show_debug_message("==== GAME CONTROLLER INITIALIZED - DEBUG MODE: " + string(global.debug_mode) + " ====");
+// INITIALIZE DEBUG SYSTEM (single owner of global.debug_mode; idempotent)
+// Toggle debug at runtime with J — do not force global.debug_mode here
+game_debug_system_init();
 
 // INITIALIZE SETTINGS
 settings_load();
@@ -16,7 +16,7 @@ global.sign_texts = ds_map_create();
 ds_map_add(global.sign_texts, "greeting", "Hey, Instagram...");
 ds_map_add(global.sign_texts, "greeting_02", "What's good");
 ds_map_add(global.sign_texts, "warning", "Beware of the deep forest ahead...");
-ds_map_add(global.sign_texts, "hint", "Press [SPACE] to jump higher!");
+ds_map_add(global.sign_texts, "hint", "Press [ENTER] to interact with things.");
 
 // IN-GAME MENU
 menu_open = false;     // Start with menu closed

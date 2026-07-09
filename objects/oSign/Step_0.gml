@@ -7,7 +7,9 @@ if (place_meeting(x, y, oPlayer)) {
         if (!show_textbox) {
             show_textbox = true;
 
-            if (is_undefined(global.sign_texts)) {
+            // Correct guard: referencing a non-existent global crashes, and
+            // sign_texts is a ds_map (checked with ds_exists, not is_undefined)
+            if (!variable_global_exists("sign_texts") || !ds_exists(global.sign_texts, ds_type_map)) {
                 text_full = "[Error: map not initialized]";
             } else if (ds_map_exists(global.sign_texts, text_id)) {
                 text_full = global.sign_texts[? text_id];

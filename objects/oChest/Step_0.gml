@@ -4,10 +4,10 @@
 #region Variables
 var shift_pressed = keyboard_check(vk_shift);
 
-// Update to match the dimensions in Draw_64.gml
+// MUST match the dimensions used in Draw_64.gml exactly,
+// otherwise click hitboxes drift away from the rendered slots
 var slot_size = 48;
-var padding = 6;
-var border = 2;
+var padding = 8;
 
 var chest_x = 64;
 var chest_y = 64;

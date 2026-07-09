@@ -93,10 +93,11 @@ function player_state_default(){
 		sprite_index = sPlayer;
 		image_speed = 0;
 		
-		// Determine idle direction from last known facing direction
-		if (facing_direction >= 45 && facing_direction < 135) dir = 3; // Down
+		// Determine idle direction from last known facing direction.
+		// GM angles: 0 = right, 90 = UP, 180 = left, 270 = DOWN
+		if (facing_direction >= 45 && facing_direction < 135) dir = 1; // Up
 		else if (facing_direction >= 135 && facing_direction < 225) dir = 2; // Left
-		else if (facing_direction >= 225 && facing_direction < 315) dir = 1; // Up
+		else if (facing_direction >= 225 && facing_direction < 315) dir = 3; // Down
 		else dir = 0; // Right
 		
 		// Select correct idle frame (0: right, 1: up, 2: left, 3: down)
